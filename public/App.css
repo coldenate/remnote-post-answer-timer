@@ -1,0 +1,31 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.recall {
+  display: grid;
+  height: 28px;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+  font: 500 13px/22px system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.recall span {
+  padding: 0 10px;
+  border-radius: 12px;
+  color: #305753;
+  background: #e7f5f1;
+  white-space: nowrap;
+}
+
+.dark .recall span {
+  color: #baebe0;
+  background: #1d3d39;
+}
+
+.recall strong { font-weight: 650; }

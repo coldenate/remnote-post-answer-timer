@@ -1,0 +1,12 @@
+{
+  "manifestVersion": 1,
+  "id": "remnote-post-answer-timer",
+  "name": "Post-Answer Timer",
+  "author": "coldenate",
+  "repoUrl": "https://github.com/coldenate/remnote-post-answer-timer",
+  "version": { "major": 1, "minor": 1, "patch": 0 },
+  "description": "See recall time after grading a flashcard. Choose how long the badge stays visible, without a countdown or saved timings.",
+  "requestNative": false,
+  "enableOnMobile": false,
+  "requiredScopes": [{ "type": "FocusedSubtree", "level": "Read" }]
+}

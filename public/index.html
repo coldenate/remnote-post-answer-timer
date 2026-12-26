@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post-Answer Timer</title>
+</head>
+<body>
+  <script>
+    const widget = new URLSearchParams(location.search).get('widgetName');
+    if (widget === 'index' || widget === 'result') {
+      const script = document.createElement('script');
+      script.src = widget + '-sandbox.js';
+      document.body.appendChild(script);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Stopwatch">
+  <defs>
+    <linearGradient id="face" x1="0%" y1="0%" x2="83%" y2="100%">
+      <stop offset="0%" stop-color="#B6EBEE"/>
+      <stop offset="62%" stop-color="#D8BCF5"/>
+      <stop offset="100%" stop-color="#91C6ED"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#655096" flood-opacity=".32"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#face)"/>
+  <g fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#shadow)">
+    <path d="M56 32h16m-8 0v10"/>
+    <circle cx="64" cy="69" r="27"/>
+    <path d="M64 69l10-12"/>
+  </g>
+</svg>
