@@ -6,7 +6,7 @@
   "repoUrl": "https://github.com/coldenate/remnote-post-answer-timer",
   "supportUrl": "https://github.com/coldenate/remnote-post-answer-timer/issues",
   "changelogUrl": "https://github.com/coldenate/remnote-post-answer-timer/blob/main/CHANGELOG.md",
-  "version": { "major": 1, "minor": 1, "patch": 0 },
+  "version": { "major": 1, "minor": 1, "patch": 1 },
   "description": "See your recall time after grading a flashcard. The badge measures time to reveal, excludes grading time and disappears after a delay you choose.",
   "requestNative": false,
   "enableOnMobile": false,

@@ -1,6 +1,6 @@
 {
   "name": "remnote-post-answer-timer",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "author": "coldenate",
   "description": "See recall time after grading a flashcard. Choose how long the badge stays visible, without a countdown or saved timings.",

@@ -7,7 +7,7 @@ await rm('PluginZip.zip', { force: true });
 await rm('dist', { force: true, recursive: true });
 await mkdir('dist');
 const files = {};
-for (const asset of ['manifest.json', 'index.html', 'App.css', 'logo.svg', 'screenshot.png']) {
+for (const asset of ['manifest.json', 'index.html', 'App.css', 'logo.svg', 'logo.png', 'screenshot.png']) {
   files[asset] = await readFile(`public/${asset}`);
 }
 const readme = await readFile('README.md', 'utf8');
