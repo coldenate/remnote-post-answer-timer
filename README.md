@@ -16,11 +16,12 @@ For example, reveal after **4.2 seconds** and grade two seconds later. You’ll 
 
 ## Change how long the badge stays
 
-Open **Settings → Plugins → Post-Answer Timer** and edit **Badge duration (seconds)**. Enter `2.75` for a shorter display or `6` to give yourself more time. This changes the next result, not the current badge or your measured recall time.
+Open **Settings → Plugin Settings → Post-Answer Timer** and edit **Badge duration (seconds)**. Enter `2.75` for a shorter display or `6` to give yourself more time. This changes the next result, not the current badge or your measured recall time.
 
 - Default: **3.5 seconds**. Type `3.5` to reset it.
 - Use a decimal point and no units. Values are limited to **0.5–30 seconds**, rounded to the nearest millisecond. For example, `0` uses 0.5 seconds and `45` uses 30.
 - Blank or invalid text such as `3s` or `2,5` uses the default. The entered text may stay visible in settings.
+- If RemNote cannot read the setting, the timer keeps the last duration it loaded, or 3.5 seconds on first use. Edit the setting again to retry.
 
 ## Install locally
 
@@ -47,7 +48,7 @@ Use a desktop RemNote environment that supports local plugins. No marketplace li
 
 The sandbox requests **FocusedSubtree · Read** for queue events, the widget and plugin communication. RemNote manages the display preference. The timer uses temporary card identifiers and timestamps in memory, ignores answer text, and keeps no timing history. It does not query notes, change scheduling, submit grades or send study data to external services.
 
-Exit practice to clear the current result. Disable or remove **Post-Answer Timer** in **Settings → Plugins**, then stop the local server if used. There is no timing log to delete.
+Exit practice to clear the current result. Disable or remove **Post-Answer Timer** in **Settings → Plugins**. For a localhost installation, open the **Build** tab, then stop the local server after removal. There is no timing log to delete.
 
 ## Developer checks
 
@@ -55,4 +56,4 @@ After `npm ci`, run `npm run typecheck`, `npm test`, `npm run validate` and `npm
 
 ## License
 
-By coldenate. This project is marked `UNLICENSED`; no open-source license is granted. Third-party components retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.txt) and the notices bundled with the installation archive.
+Copyright © 2026 coldenate. This plugin is available under the [MIT License](LICENSE.txt). Bundled dependencies retain their own licenses. See the [third-party notices](THIRD_PARTY_NOTICES.txt).

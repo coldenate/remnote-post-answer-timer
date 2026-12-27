@@ -1,13 +1,12 @@
 import { renderWidget, useOnMessageBroadcast } from '@remnote/plugin-sdk';
 import { useCallback, useEffect, useState } from 'react';
 import { createBadge } from '../badge';
-import type { Feedback } from '../session';
 
 function Result() {
   const [elapsed, setElapsed] = useState<number | null>(null);
   const [badge] = useState(() => createBadge(setElapsed));
-  useOnMessageBroadcast(useCallback(({ message }: { message: Feedback }) => {
-    if (!document.hidden) badge.receive(message);
+  useOnMessageBroadcast(useCallback((event?: { message?: unknown }) => {
+    if (!document.hidden) badge.receive(event?.message);
   }, [badge]));
 
   useEffect(() => {

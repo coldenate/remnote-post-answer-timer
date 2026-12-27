@@ -2,6 +2,8 @@ import { SettingEvents, type RNPlugin } from '@remnote/plugin-sdk';
 
 const id = 'badge-seconds';
 export const defaultMs = 3500;
+export const minMs = 500;
+export const maxMs = 30_000;
 
 export function durationMs(value: unknown): number {
   if (typeof value === 'string') {
@@ -10,7 +12,7 @@ export function durationMs(value: unknown): number {
     value = Number(text);
   }
   if (typeof value !== 'number' || !Number.isFinite(value)) return defaultMs;
-  return Math.round(Math.max(0.5, Math.min(30, value)) * 1000);
+  return Math.round(Math.max(minMs, Math.min(maxMs, value * 1000)));
 }
 
 type Settings = Pick<RNPlugin['settings'], 'registerStringSetting' | 'getSetting'>;
@@ -21,9 +23,14 @@ export function watchDuration(settings: Settings, events: Events) {
   let revision = 0;
   let stopped = false;
   async function refresh() {
+    if (stopped) return;
     const request = ++revision;
-    const value = await settings.getSetting(id);
-    if (!stopped && request === revision) ms = durationMs(value);
+    try {
+      const value = await settings.getSetting(id);
+      if (!stopped && request === revision) ms = durationMs(value);
+    } catch {
+      // A transient read failure leaves the last good duration in effect.
+    }
   }
   // A text field keeps fractional seconds intact even in integer-only number controls.
   const ready = settings.registerStringSetting({

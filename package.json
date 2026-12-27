@@ -4,7 +4,7 @@
   "private": true,
   "author": "coldenate",
   "description": "See recall time after grading a flashcard. Choose how long the badge stays visible, without a countdown or saved timings.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
     "typecheck": "tsc --noEmit",
