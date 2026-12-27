@@ -56,4 +56,4 @@ After `npm ci`, run `npm run typecheck`, `npm test`, `npm run validate` and `npm
 
 ## License
 
-By coldenate. This project is marked `UNLICENSED`; no open-source license is granted. Third-party components retain their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.txt) and the notices bundled with the installation archive.
+Copyright © 2026 coldenate. This plugin is available under the [MIT License](LICENSE.txt). Bundled dependencies retain their own licenses. See the [third-party notices](THIRD_PARTY_NOTICES.txt).

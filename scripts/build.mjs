@@ -11,6 +11,7 @@ for (const asset of ['manifest.json', 'index.html', 'App.css', 'logo.svg', 'work
   files[asset] = await readFile(`public/${asset}`);
 }
 const readme = await readFile('README.md', 'utf8');
+files['LICENSE.txt'] = await readFile('LICENSE.txt');
 files['README.md'] = Buffer.from(readme.replaceAll('](public/', ']('));
 let notices = await readFile('THIRD_PARTY_NOTICES.txt', 'utf8');
 for (const name of ['react', 'react-dom', 'scheduler', 'object-assign', 'mitt', 'nanoid', 'underscore', 'zod']) {
