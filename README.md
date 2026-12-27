@@ -1,6 +1,10 @@
 # Post-Answer Timer
 
+[![Install from the RemNote marketplace](https://raw.githubusercontent.com/coldenate/remnote-post-answer-timer/main/.github/badges/remnote.svg)](https://www.remnote.com/plugins/remnote-post-answer-timer) [![GitHub release v1.1.0](https://raw.githubusercontent.com/coldenate/remnote-post-answer-timer/main/.github/badges/v1.1.0.svg)](https://github.com/coldenate/remnote-post-answer-timer/releases/tag/v1.1.0)
+
 See how long recall took **after you grade a flashcard**. A small badge appears below the practice toolbar while you move on to the next question. There’s no countdown while you think.
+
+[Install from the RemNote marketplace](https://www.remnote.com/plugins/remnote-post-answer-timer) or search for **Post-Answer Timer** in **Settings → Plugins**.
 
 ![RemNote Guest shows Last card · 7.0 s below the Ocean Currents toolbar. The next card asks what salinity is.](public/screenshot.png)
 
