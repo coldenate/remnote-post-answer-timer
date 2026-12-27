@@ -104,3 +104,63 @@ test('a new long badge survives the first deadline; exit, background and disposa
   assert.equal(b.renders[b.renders.length - 1], 125);
   assert.ok(b.jobs.every(job => job.cancelled));
 });
+
+test('malformed feedback cannot throw, render a bogus duration or suppress the next grade', () => {
+  const b = display();
+  b.at(150);
+  b.receive({ at: 150, elapsed: 440, expires: 650 });
+  for (const malformed of [null, undefined, {}, [], { at: NaN, elapsed: null },
+    { at: 150, elapsed: '1.5', expires: 650 }, { at: Infinity, elapsed: null },
+    { at: 150, elapsed: -1, expires: 650 }, { at: 150, elapsed: 600000, expires: 650 },
+    { at: 150, elapsed: NaN, expires: 650 }, { at: 150, elapsed: 220, expires: Infinity },
+    { at: 150, elapsed: 200 }, { at: 150, elapsed: 220, expires: 30151 },
+    { at: 150, elapsed: 220, expires: 100 }, { at: 99999999, elapsed: null },
+  ]) {
+    b.receive(malformed);
+  }
+  assert.deepEqual(b.renders, [440]);
+  assert.equal(b.jobs.length, 1);
+  assert.equal(b.jobs[0].cancelled, false);
+  b.at(160); b.receive({ at: 160, elapsed: 270, expires: 660 });
+  assert.deepEqual(b.renders, [440, 270]);
+});
+
+test('a delayed result with the same clock tick as a clear cannot revive the badge', () => {
+  for (const viaMessage of [true, false]) {
+    const b = display();
+    b.at(200);
+    if (viaMessage) b.receive({ at: 200, elapsed: null });
+    else b.clear();
+    b.receive({ at: 200, elapsed: 175, expires: 700 });
+    assert.deepEqual(b.renders, [null]);
+    assert.equal(b.jobs.length, 0);
+    b.at(201);
+    b.receive({ at: 201, elapsed: 120, expires: 701 });
+    assert.deepEqual(b.renders, [null, 120]);
+  }
+});
+
+test('a rejected preference read keeps the last duration and a later change can recover', async () => {
+  let listener: EventCallbackFn | undefined;
+  let next: string | undefined;
+  const setting = watchDuration({
+    async registerStringSetting() {},
+    async getSetting<T>() {
+      if (!next) throw Error('transient read failure');
+      return next as T;
+    },
+  }, {
+    addListener(_event, _key, callback) { listener = callback; },
+    removeListener() { listener = undefined; },
+  });
+  await setting.ready;
+  assert.equal(setting.current(), 3500);
+  assert.ok(listener);
+  next = '6.5'; await listener(undefined);
+  assert.equal(setting.current(), 6500);
+  next = undefined; await listener(undefined);
+  assert.equal(setting.current(), 6500);
+  next = '2.5'; await listener(undefined);
+  assert.equal(setting.current(), 2500);
+  setting.stop();
+});
