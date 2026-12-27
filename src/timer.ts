@@ -1,6 +1,6 @@
 import { QueueInteractionScore as Score } from '@remnote/plugin-sdk';
 
-const recallLimit = 10 * 60_000;
+export const recallLimit = 10 * 60_000;
 const completionWindow = 15_000;
 const capacity = 32;
 
@@ -72,7 +72,13 @@ export class RecallTimer {
     const now = this.now();
     const active = this.current;
     if (!active) return;
-    if (active !== id) return this.guard(active, now);
+    if (active !== id) {
+      // A duplicate reveal for a known, recent card can arrive after the next load.
+      // Missing or unknown IDs still make this attempt ambiguous.
+      const previous = cardId(id) && this.records.get(id);
+      if (previous && now < previous.until) return;
+      return this.guard(active, now);
+    }
     const slot = this.records.get(active);
     this.current = undefined;
     if (!slot?.attempt || now >= slot.until) return;

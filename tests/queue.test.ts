@@ -179,3 +179,24 @@ test('recall and completion deadlines, capacity overflow and recovery', () => {
   q.advance(15_001); q.load('Z'); q.advance(80); q.reveal('Z'); q.grade('Z');
   assert.deepEqual(q.log.map((r) => r?.elapsed), [80]);
 });
+
+test('a delayed duplicate reveal for the previous card leaves the current attempt intact', () => {
+  for (const graded of [false, true]) {
+    const q = queue();
+    q.load('A'); q.advance(450); q.reveal('A');
+    if (graded) q.grade('A');
+    q.load('B'); q.advance(100); q.reveal('A');
+    if (!graded) q.grade('A');
+    q.advance(150); q.reveal('B'); q.advance(50); q.grade('B');
+    assert.deepEqual(q.log.map(r => r.elapsed), [450, 250]);
+  }
+});
+
+test('unknown, missing or expired reveal IDs still invalidate an uncertain attempt', () => {
+  for (const stale of [undefined, null, 'unknown', 'A']) {
+    const q = queue();
+    q.load('A'); q.advance(300); q.reveal('A'); q.grade('A');
+    q.load('B'); q.advance(15_001); q.reveal(stale); q.reveal('B'); q.grade('B');
+    assert.deepEqual(q.log.map(r => r.elapsed), [300]);
+  }
+});
