@@ -21,6 +21,7 @@ Copyright (c) 2018-2021 Josh Junon
 
 ms
 Copyright (c) 2016 Zeit, Inc.
+Copyright (c) 2020 Vercel, Inc.
 
 Zod
 Copyright (c) 2020 Colin McDonnell
