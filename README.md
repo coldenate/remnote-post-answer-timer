@@ -1,59 +1,43 @@
-![A white stopwatch on a pastel gradient](public/logo.svg)
-
 # Post-Answer Timer
 
-See how long you took to recall a flashcard **after you grade it**. A small badge appears below the practice toolbar. Nothing counts down while you think, and the next card stays in place.
+See how long recall took **after you grade a flashcard**. A small badge appears below the practice toolbar while you move on to the next question. There’s no countdown while you think.
 
-![Illustrated timeline: reveal after 4.2 seconds, spend two more seconds choosing a grade, then see “Last card · 4.2 s” for 3.5 seconds.](public/workflow.svg)
+![RemNote Guest shows Last card · 7.0 s below the Ocean Currents toolbar. The next card asks what salinity is.](public/screenshot.png)
+
+The **7.0 s** belongs to the previous card. You can spend extra time reading its answer and choosing a grade without increasing the result.
 
 ## Try a card
 
-1. Enable the plugin before opening a desktop RemNote practice queue.
-2. Think for a few seconds, reveal the answer, then take your time choosing a grade.
-3. Choose **Again**, **Hard**, **Good** or **Easy**. The badge shows the time from card load to the first matching reveal, rounded to tenths of a second. Time spent grading or saving the grade doesn't count.
+1. Enable the plugin before opening a practice queue in RemNote on desktop or web.
+2. Think of your answer, then reveal it. The timer measures from the card’s load event to its first matching reveal.
+3. Grade as usual. **Last card** shows the elapsed time rounded to a tenth of a second. A new grade replaces the previous result. Skipping a card produces no new measurement.
 
-For example, reveal after **4.2 seconds** and grade two seconds later. You’ll see **Last card · 4.2 s**, not 6.2 s. A faster second grade replaces the badge. Skipping the third card produces no new result. Use your usual RemNote controls and shortcuts; the plugin adds no commands or hotkeys.
+Keep using your usual shortcuts. The plugin adds no commands or key bindings.
 
-## Change how long the badge stays
+## Adjust the badge
 
-Open **Settings → Plugin Settings → Post-Answer Timer** and edit **Badge duration (seconds)**. Enter `2.75` for a shorter display or `6` to give yourself more time. This changes the next result, not the current badge or your measured recall time.
+Open **Settings → Plugin Settings → Post-Answer Timer**. Set **Badge duration (seconds)** to `6` for a longer look, or `3.5` to restore the default. Changes apply to the next result.
 
-- Default: **3.5 seconds**. Type `3.5` to reset it.
-- Use a decimal point and no units. Values are limited to **0.5–30 seconds**, rounded to the nearest millisecond. For example, `0` uses 0.5 seconds and `45` uses 30.
-- Blank or invalid text such as `3s` or `2,5` uses the default. The entered text may stay visible in settings.
-- If RemNote cannot read the setting, the timer keeps the last duration it loaded, or 3.5 seconds on first use. Edit the setting again to retry.
+The display period starts at grading. A busy queue may leave less time to read the badge. It disappears automatically and there is no history to replay.
 
-## Install locally
+- Enter a number from **0.5 to 30** using a decimal point and no units. Durations round to the nearest millisecond. Values outside the range use the nearest limit.
+- Blank or invalid entries such as `3s` and `2,5` use 3.5 seconds, even if the original text stays visible. If RemNote can’t read a change, the last loaded duration stays in effect. Edit the setting to retry.
 
-Use a desktop RemNote environment that supports local plugins. No marketplace listing is required. If you have a built installation ZIP and an installer that accepts plugin ZIPs, select the installation archive, not the source archive. Otherwise, use the local development route:
+## Missing or unexpected results
 
-1. Get the standalone source and install Node.js 22 or later with npm.
-2. In the project root, run:
-
-   ```sh
-   npm ci
-   npm run dev
-   ```
-
-3. In RemNote, open **Settings → Plugins → Build → Develop from localhost**. Enter `http://127.0.0.1:4312/` and choose **Develop**. Review the read permission before enabling the plugin.
-4. Leave the server running during practice. If you already have the built ZIP, you can instead serve its extracted root at that address with CORS enabled. `manifest.json` must be at the server root.
-
-## Missing or unexpected results?
-
-- **No badge:** Exit practice and re-enter after enabling the plugin. Use one desktop queue, not mobile or embedded article practice. For local development, check that the server is still running.
-- **A card was skipped or repeated:** Missing identifiers, missing reveals, checkpoints and hidden-tab interruptions are deliberately omitted. Undo cannot retract a time you already saw. Revisiting a pending card or repeating it within 15 seconds of completion can suppress the result.
-- **Timing differs from a stopwatch:** Timing follows RemNote events, not screen paint. Switching windows without hiding the tab may still count. Recall must finish within ten minutes, and completion must arrive within 15 seconds of reveal. Older completions cannot replace newer ones. A burst beyond 32 tracked IDs pauses measurement for 15 seconds.
+- **No badge?** Exit practice and start a single desktop or web queue again. Mobile and embedded article practice aren’t supported.
+- **Skipped or repeated card?** Checkpoints, missing card identifiers, missing reveals and hidden-tab interruptions can suppress results. Revisiting a pending card or repeating one within 15 seconds of completion can do the same. Undo cannot retract a time you already saw.
+- **Different from a stopwatch?** The timer uses RemNote events. A window switch can count if the tab stays visible. Recall must finish within ten minutes and the completion event must arrive within 15 seconds of reveal. A burst beyond 32 tracked IDs pauses measurement for 15 seconds.
+- **Studying offline?** The badge reports elapsed time only. Check RemNote for grade and sync status.
 
 ## Privacy and removal
 
-The sandbox requests **FocusedSubtree · Read** for queue events, the widget and plugin communication. RemNote manages the display preference. The timer uses temporary card identifiers and timestamps in memory, ignores answer text, and keeps no timing history. It does not query notes, change scheduling, submit grades or send study data to external services.
+The sandbox uses **FocusedSubtree · Read** for queue events, the widget and plugin communication. RemNote manages your duration setting. Card IDs and timestamps are temporary and stay in memory. The timer ignores answer text, never queries notes, changes no schedules and sends no study data to a third party.
 
-Exit practice to clear the current result. Disable or remove **Post-Answer Timer** in **Settings → Plugins**. For a localhost installation, open the **Build** tab, then stop the local server after removal. There is no timing log to delete.
+Exit practice to clear the result. Disable or remove the plugin in **Settings → Plugins**.
 
-## Developer checks
+## Support and license
 
-After `npm ci`, run `npm run typecheck`, `npm test`, `npm run validate` and `npm run build`. The build validates the manifest and produces `dist/` and `PluginZip.zip`. The project pins `@remnote/plugin-sdk` 0.0.46.
-
-## License
+[Report an issue](https://github.com/coldenate/remnote-post-answer-timer/issues) · [Version history](https://github.com/coldenate/remnote-post-answer-timer/blob/main/CHANGELOG.md)
 
 Copyright © 2026 coldenate. This plugin is available under the [MIT License](LICENSE.txt). Bundled dependencies retain their own licenses. See the [third-party notices](THIRD_PARTY_NOTICES.txt).
